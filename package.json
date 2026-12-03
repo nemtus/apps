@@ -31,6 +31,6 @@
   "overridesComment": "Security pins for dev-only transitive deps: ws (wrangler -> miniflare pins 8.21.0, GHSA-37g9-w4hg-h9qr) and websocket-driver (firebase-admin -> faye-websocket). Drop each once its parent ships a fixed version.",
   "overrides": {
     "ws": "8.23.0",
-    "websocket-driver": "0.8.1"
+    "websocket-driver": "0.8.3"
   }
 }
