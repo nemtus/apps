@@ -1,7 +1,7 @@
 name: ci-core
 
 # CI for the shared Cloudflare core: the npm-workspace packages (packages/*) and the
-# backend Worker (apps/flea-market/worker). Path-filtered so it only runs when that code
+# backend Workers (apps/*/worker). Path-filtered so it only runs when that code
 # changes. Checks only — the Worker deploys separately via Cloudflare Workers Builds.
 #
 # Socket is integrated token-free, same as ci-hackathon-lp-2026 / ci-xymposium-lp:
