@@ -49,6 +49,10 @@ apps/
                         script. Assets-only Worker; old URLs via public/_redirects.
     flea-market/worker/ flea-market backend Worker (Better Auth on D1+KV, Stripe,
                         /api/orders, /api/files). Workspace via the apps/*/worker glob.
+  symbol-node-monitor/worker/
+                        Stateless cron Worker (every 5 min): compares the NEMTUS-operated
+                        Symbol mainnet nodes with NodeWatch (height lag, fork via block
+                        hashes, stalled finalization) and alerts Discord. No bindings.
 packages/               Shared, headless npm-workspace packages (Cloudflare Workers):
   db/                   Drizzle schema (Better Auth tables + KYC/admin fields) + D1 client
   auth/                 Better Auth (D1 + KV sessions), Firebase-scrypt lazy re-hash,

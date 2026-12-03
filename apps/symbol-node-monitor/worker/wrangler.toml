@@ -1,0 +1,37 @@
+# nemtus-symbol-node-monitor: a stateless cron Worker that checks the NEMTUS-operated Symbol
+# mainnet nodes against the network view published by NodeWatch and posts to Discord when a
+# node is unreachable, lagging, forked, or has stalled finalization. See README.md.
+#
+# Deployed via Cloudflare Workers Builds (Git-connected, no GitHub Actions):
+#   Root directory:    apps/symbol-node-monitor/worker
+#   Build command:     (none — wrangler bundles src/index.ts)
+#   Deploy command:    npx wrangler deploy
+#   Build watch paths: apps/symbol-node-monitor/*
+#   Production branch: main
+#
+# Secret (never in git): DISCORD_WEBHOOK_URL — `wrangler secret put DISCORD_WEBHOOK_URL`.
+# Without it the Worker only logs what it would have posted.
+name = "nemtus-symbol-node-monitor"
+main = "src/index.ts"
+compatibility_date = "2025-06-01"
+
+# Cron-only Worker: no HTTP surface.
+workers_dev = false
+preview_urls = false
+
+[triggers]
+# Every 5 minutes. Warnings are throttled to every 6 hours and a daily heartbeat is posted
+# at 09:00 JST — both derived from the scheduled time, so no state is needed.
+crons = ["*/5 * * * *"]
+
+[vars]
+# Comma-separated REST endpoints of the nodes to watch (used as-is, including the port).
+TARGET_NODES = "https://symbol-main-1.nemtus.com:3001,https://00a06705.xym.stir-hosyu.com:3001,https://0032bb0a.xym.stir-hosyu.com:3001"
+NODEWATCH_URL = "https://nodewatch.symbol.tools/api/symbol"
+# Alert when a node is this many blocks (or more) behind the network height (~30 s/block).
+HEIGHT_LAG_THRESHOLD = "10"
+# Warn when a node's finalized height is more than this many blocks behind the network's.
+# Normal finalization lag is roughly 30-60 blocks.
+FINALIZATION_LAG_THRESHOLD = "120"
+# Optional text prepended to critical alerts, e.g. "@here" or "<@&ROLE_ID>". Empty = no ping.
+ALERT_MENTION = ""
