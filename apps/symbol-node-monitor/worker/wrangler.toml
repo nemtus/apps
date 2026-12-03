@@ -24,6 +24,12 @@ preview_urls = false
 # at 09:00 JST — both derived from the scheduled time, so no state is needed.
 crons = ["*/5 * * * *"]
 
+# Workers Logs: keep every run's result JSON (~1 KB, 288 runs/day) so a missing or
+# unexpected alert can be investigated afterwards. Far below the free allowance.
+[observability]
+enabled = true
+head_sampling_rate = 1
+
 [vars]
 # Comma-separated REST endpoints of the nodes to watch (used as-is, including the port).
 TARGET_NODES = "https://symbol-main-1.nemtus.com:3001,https://00a06705.xym.stir-hosyu.com:3001,https://0032bb0a.xym.stir-hosyu.com:3001"
