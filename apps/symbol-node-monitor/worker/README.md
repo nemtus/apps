@@ -40,6 +40,13 @@ the Worker only logs the message it would have posted.
 Deploy: Cloudflare Workers Builds — Root directory `apps/symbol-node-monitor/worker`, no build
 command, Deploy command `npx wrangler deploy`, watch path `apps/symbol-node-monitor/*`.
 
+## Logs
+
+Workers Logs is enabled (`[observability]` in `wrangler.toml`): every run logs its result as
+one JSON line, queryable in the dashboard (Workers & Pages → `nemtus-symbol-node-monitor` →
+Logs) for the plan's retention period. For a live view, run
+`npx wrangler tail nemtus-symbol-node-monitor`.
+
 ## Local run
 
 ```sh
