@@ -106,11 +106,10 @@ E2E (`npm run test:e2e`) はサーバ起動を伴うため重い。主要な導�
 開発支援用の MCP サーバー設定を各エージェントの設定ファイルにコミットしてあり、リポジトリを
 クローンすれば前提ツールを入れるだけで同じサーバーを使える（アプリ本体やデプロイには影響しない）。
 
-- **対象サーバー**（4 つ。いずれも再現性のためバージョンを固定する）:
-  - `serena`: セマンティックなコード検索/編集 (LSP)。PyPI `serena-agent==1.5.3` を `uvx` で実行。設定は `.serena/project.yml`。
-  - `context7`: ライブラリ公式ドキュメント取得 (`@upstash/context7-mcp@3.1.0`)。API キーは任意（無しでも匿名動作）。
-  - `playwright`: ブラウザ自動操作 (`@playwright/mcp@0.0.75`)。`npx playwright install` でブラウザ導入が必要。
-  - `chrome-devtools`: Chrome DevTools 連携 (`chrome-devtools-mcp@1.1.1`)。Chrome/Chromium が必要。
+- **対象サーバー**（3 つ。いずれも再現性のためバージョンを固定する）:
+  - `context7`: ライブラリ公式ドキュメント取得 (`@upstash/context7-mcp@4.9.13`)。API キーは任意（無しでも匿名動作）。
+  - `playwright`: ブラウザ自動操作 (`@playwright/mcp@0.0.87`)。`npx playwright install` でブラウザ導入が必要。
+  - `chrome-devtools`: Chrome DevTools 連携 (`chrome-devtools-mcp@1.16.0`)。Chrome/Chromium が必要。
 - **設定ファイル**:
   - Claude Code: ルートの `.mcp.json`（VCS チェックイン前提の公式機能）。
   - Gemini CLI: `.gemini/settings.json` の `mcpServers`。

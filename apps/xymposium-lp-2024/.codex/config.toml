@@ -44,19 +44,14 @@ statusMessage = "危険コマンドを検査中"
 # 再現性のためバージョンは固定する (.npmrc save-exact / min-release-age と同じ思想)。
 # 更新時は 3 ファイル (.mcp.json / .gemini/settings.json / .codex/config.toml) を揃えること。
 
-[mcp_servers.serena]
-command = "uvx"
-args = ["--from", "serena-agent==1.5.3", "serena", "start-mcp-server", "--context", "codex", "--project", "."]
-startup_timeout_sec = 60
-
 [mcp_servers.context7]
 command = "npx"
-args = ["-y", "@upstash/context7-mcp@3.1.0"]
+args = ["-y", "@upstash/context7-mcp@4.9.13"]
 
 [mcp_servers.playwright]
 command = "npx"
-args = ["-y", "@playwright/mcp@0.0.75"]
+args = ["-y", "@playwright/mcp@0.0.87"]
 
 [mcp_servers.chrome-devtools]
 command = "npx"
-args = ["-y", "chrome-devtools-mcp@1.1.1"]
+args = ["-y", "chrome-devtools-mcp@1.16.0"]
