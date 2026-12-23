@@ -9,7 +9,7 @@
     "@fortawesome/free-regular-svg-icons": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@fortawesome/react-fontawesome": "^3.5.0",
-    "@hookform/resolvers": "7.0.12",
+    "@hookform/resolvers": "7.0.16",
     "@loadable/component": "^5.16.7",
     "firebase": "^13.4.0",
     "react": "^18.2.0",
@@ -47,7 +47,7 @@
   },
   "devDependencies": {
     "@types/loadable__component": "^5.13.9",
-    "@types/node": "^22.20.7",
+    "@types/node": "^22.20.8",
     "@types/react": "^18.3.31",
     "@types/react-dom": "^18.3.7",
     "@typescript-eslint/eslint-plugin": "^8.75.0",
@@ -59,8 +59,8 @@
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-react": "^7.37.5",
     "firebase-tools": "^15.37.0",
-    "postcss": "^8.5.34",
-    "prettier": "^3.10.2",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.3",
     "tailwindcss": "^3.4.19",
     "typescript": "^5.9.3",
     "vite": "^8.4.2"
